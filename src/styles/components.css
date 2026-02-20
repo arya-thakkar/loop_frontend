@@ -1,0 +1,245 @@
+/* =============================================
+   UI COMPONENTS — Buttons, Cards, Forms, Badges
+   ============================================= */
+
+/* ── BUTTONS ────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 15px;
+  padding: 15px 20px;
+  border-radius: var(--r-md);
+  border: none;
+  cursor: pointer;
+  transition: all var(--ease-base);
+  width: 100%;
+}
+
+.btn--primary {
+  background: var(--purple-vivid);
+  color: #fff;
+  box-shadow: var(--shadow-purple);
+}
+.btn--primary:hover {
+  background: var(--purple-bright);
+  transform: translateY(-1px);
+  box-shadow: 0 12px 36px rgba(109,40,217,0.52);
+}
+.btn--primary:active { transform: translateY(0); }
+
+.btn--secondary {
+  background: transparent;
+  color: var(--text-primary);
+  border: 1px solid var(--border-medium);
+}
+.btn--secondary:hover {
+  background: var(--card-raised);
+  border-color: var(--purple-vivid);
+}
+
+.btn--ghost {
+  background: var(--card-raised);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+}
+.btn--ghost:hover { background: var(--card-hover); }
+
+/* ── CARDS ──────────────────────────────────── */
+.card {
+  background: var(--card-base);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--r-lg);
+  transition: border-color var(--ease-fast), transform var(--ease-base);
+}
+.card:hover { border-color: var(--border-medium); }
+
+.card--padded { padding: 20px; }
+
+.card--raised {
+  background: var(--card-raised);
+}
+
+/* ── BADGES ─────────────────────────────────── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  border-radius: var(--r-full);
+  padding: 4px 11px;
+}
+.badge--purple { background: var(--purple-vivid);            color: #fff; }
+.badge--green  { background: rgba(16,185,129,0.15);          color: var(--green-bright); }
+.badge--red    { background: rgba(239,68,68,0.15);           color: var(--red-pale); }
+.badge--gold   { background: rgba(245,158,11,0.15);          color: var(--gold-light); }
+.badge--pill   {
+  background: var(--card-raised);
+  border: 1px solid rgba(139,92,246,0.28);
+  color: var(--purple-bright);
+}
+
+.badge__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: pulseGlow 2.2s infinite;
+}
+
+/* ── FORM ELEMENTS ──────────────────────────── */
+.form-group { margin-bottom: 20px; }
+
+.form-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+}
+
+.form-input {
+  width: 100%;
+  background: var(--card-raised);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--r-md);
+  padding: 14px 16px;
+  color: var(--text-primary);
+  font-size: 14px;
+  font-family: var(--font-body);
+  transition: all var(--ease-fast);
+}
+.form-input:focus {
+  border-color: var(--purple-vivid);
+  background: var(--card-hover);
+  box-shadow: 0 0 0 3px var(--purple-subtle);
+}
+.form-input::placeholder { color: var(--text-muted); }
+
+.form-input--icon {
+  padding-left: 44px;
+}
+
+.form-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.form-input-wrap__icon {
+  position: absolute;
+  left: 14px;
+  font-size: 16px;
+  pointer-events: none;
+  line-height: 1;
+}
+
+.form-select {
+  width: 100%;
+  background: var(--card-raised);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--r-md);
+  padding: 14px 44px 14px 16px;
+  color: var(--text-primary);
+  font-size: 14px;
+  font-family: var(--font-body);
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  transition: all var(--ease-fast);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236b6b90' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+}
+.form-select:focus {
+  border-color: var(--purple-vivid);
+  box-shadow: 0 0 0 3px var(--purple-subtle);
+}
+.form-select option { background: var(--card-raised); }
+
+/* ── PROGRESS BAR ───────────────────────────── */
+.progress-bar {
+  height: 8px;
+  background: var(--card-raised);
+  border-radius: var(--r-full);
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  border-radius: var(--r-full);
+  transition: width var(--ease-slow);
+}
+.progress-fill--purple { background: var(--purple-vivid); }
+.progress-fill--green  { background: var(--green-light); }
+.progress-fill--red    { background: var(--red-light); }
+.progress-fill--gold   { background: var(--gold-light); }
+
+/* ── SECTION HEADER ─────────────────────────── */
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.section-header__title {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.section-header__action {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--purple-bright);
+  cursor: pointer;
+  transition: color var(--ease-fast);
+  background: none;
+  border: none;
+  font-family: var(--font-body);
+  padding: 0;
+}
+.section-header__action:hover { color: var(--text-primary); }
+
+/* ── STAT CHANGE ────────────────────────────── */
+.stat-change {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.stat-change--up   { color: var(--green-bright); }
+.stat-change--down { color: var(--red-pale); }
+.stat-change--warn { color: var(--gold-light); }
+.stat-change--muted { color: var(--text-secondary); }
+
+/* ── DIVIDER ────────────────────────────────── */
+.divider {
+  height: 1px;
+  background: var(--border-subtle);
+  margin: 24px 0;
+}
+
+/* ── KBD ────────────────────────────────────── */
+.kbd {
+  display: inline-flex;
+  align-items: center;
+  background: var(--card-raised);
+  border: 1px solid var(--border-medium);
+  border-radius: 5px;
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+}

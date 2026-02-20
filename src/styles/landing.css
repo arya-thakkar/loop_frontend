@@ -1,0 +1,250 @@
+/* =============================================
+   PAGE — Landing
+   ============================================= */
+
+/* ── HERO ───────────────────────────────────── */
+.hero {
+  padding: 52px 24px 44px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -100px; left: 50%;
+  transform: translateX(-50%);
+  width: 380px; height: 380px;
+  background: radial-gradient(ellipse at center, rgba(109,40,217,0.16) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--card-raised);
+  border: 1px solid rgba(139,92,246,0.32);
+  border-radius: var(--r-full);
+  padding: 7px 16px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--purple-bright);
+  text-transform: uppercase;
+  margin-bottom: 28px;
+}
+
+.hero__heading {
+  font-family: var(--font-display);
+  font-size: 40px;
+  font-weight: 800;
+  line-height: 1.07;
+  letter-spacing: -0.025em;
+  margin-bottom: 20px;
+}
+.hero__heading .white { color: var(--text-primary); }
+.hero__heading .gold  { color: var(--gold-light); }
+
+.hero__desc {
+  font-size: 14px;
+  line-height: 1.72;
+  color: var(--text-secondary);
+  max-width: 310px;
+  margin: 0 auto 36px;
+}
+
+.hero__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ── FEATURES ───────────────────────────────── */
+.features {
+  padding: 44px 24px;
+  background: var(--bg-secondary);
+  position: relative;
+}
+.features::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border-medium), transparent);
+}
+
+.features__header { text-align: center; margin-bottom: 32px; }
+.features__title {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 6px;
+}
+.features__subtitle { font-size: 13px; color: var(--text-secondary); }
+
+.feature-card {
+  background: var(--card-base);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--r-xl);
+  padding: 24px;
+  margin-bottom: 16px;
+  position: relative;
+  overflow: hidden;
+  transition: all var(--ease-base);
+}
+.feature-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(139,92,246,0.5), transparent);
+  opacity: 0;
+  transition: opacity var(--ease-base);
+}
+.feature-card:hover {
+  border-color: var(--border-medium);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card);
+}
+.feature-card:hover::before { opacity: 1; }
+
+.feature-card__icon {
+  width: 48px; height: 48px;
+  background: var(--purple-subtle);
+  border: 1px solid rgba(139,92,246,0.22);
+  border-radius: var(--r-md);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 16px;
+}
+.feature-card__icon svg {
+  width: 24px; height: 24px;
+  stroke: var(--purple-bright);
+  fill: none; stroke-width: 1.8;
+}
+.feature-card__title {
+  font-family: var(--font-display);
+  font-size: 17px; font-weight: 700;
+  letter-spacing: -0.01em;
+  margin-bottom: 8px;
+}
+.feature-card__desc {
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+/* ── SIGNIN SECTION ─────────────────────────── */
+.signin-section {
+  padding: 44px 24px;
+}
+.signin-section__header { text-align: center; margin-bottom: 28px; }
+.signin-section__title {
+  font-family: var(--font-display);
+  font-size: 26px; font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 6px;
+}
+.signin-section__subtitle { font-size: 13px; color: var(--text-secondary); }
+
+.signin-card {
+  background: var(--card-base);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--r-xl);
+  padding: 28px 24px;
+}
+
+.form-row-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.form-forgot {
+  font-size: 12px; font-weight: 500;
+  color: var(--purple-bright);
+  cursor: pointer;
+  transition: color var(--ease-fast);
+}
+.form-forgot:hover { color: var(--text-primary); }
+
+.signin-footer {
+  text-align: center;
+  margin-top: 18px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+.signin-footer a {
+  color: var(--purple-bright);
+  font-weight: 500;
+  cursor: pointer;
+  transition: color var(--ease-fast);
+}
+.signin-footer a:hover { color: var(--text-primary); }
+
+.security-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px 0 0;
+  border-top: 1px solid var(--border-subtle);
+  margin-top: 20px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.security-badge svg {
+  width: 14px; height: 14px;
+  stroke: var(--text-muted);
+  fill: none; stroke-width: 2;
+}
+
+/* ── FOOTER ─────────────────────────────────── */
+.site-footer {
+  padding: 32px 24px 44px;
+  text-align: center;
+  border-top: 1px solid var(--border-subtle);
+}
+.site-footer__logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.site-footer__logo-icon {
+  width: 32px; height: 32px;
+  background: var(--purple-vivid);
+  border-radius: var(--r-sm);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+}
+.site-footer__logo-text {
+  font-family: var(--font-display);
+  font-size: 16px; font-weight: 800;
+}
+.site-footer__links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin-bottom: 14px;
+}
+.site-footer__links button {
+  font-size: 13px;
+  color: var(--text-secondary);
+  padding: 0 10px;
+  cursor: pointer;
+  transition: color var(--ease-fast);
+  font-family: var(--font-body);
+}
+.site-footer__links button:hover { color: var(--text-primary); }
+.site-footer__dot {
+  width: 3px; height: 3px;
+  background: var(--text-muted);
+  border-radius: 50%;
+}
+.site-footer__copy { font-size: 12px; color: var(--text-muted); }

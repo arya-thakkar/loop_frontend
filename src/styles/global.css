@@ -1,0 +1,172 @@
+/* =============================================
+   EXAMAI — CSS VARIABLES & GLOBAL RESET
+   ============================================= */
+
+:root {
+  /* Background layers */
+  --bg-primary:     #09090f;
+  --bg-secondary:   #0e0e18;
+  --bg-tertiary:    #121220;
+
+  /* Card surfaces */
+  --card-base:      #141421;
+  --card-raised:    #1b1b2e;
+  --card-hover:     #202038;
+
+  /* Borders */
+  --border-subtle:  rgba(255, 255, 255, 0.07);
+  --border-medium:  rgba(255, 255, 255, 0.13);
+  --border-strong:  rgba(255, 255, 255, 0.22);
+
+  /* Brand purple */
+  --purple-deep:    #3b0f8c;
+  --purple-core:    #5b21b6;
+  --purple-vivid:   #7c3aed;
+  --purple-bright:  #8b5cf6;
+  --purple-pale:    #a78bfa;
+  --purple-glow:    rgba(109, 40, 217, 0.38);
+  --purple-subtle:  rgba(124, 58, 237, 0.14);
+
+  /* Accent colors */
+  --gold:           #d97706;
+  --gold-light:     #f59e0b;
+  --green:          #059669;
+  --green-light:    #10b981;
+  --green-bright:   #34d399;
+  --red:            #dc2626;
+  --red-light:      #ef4444;
+  --red-pale:       #f87171;
+  --orange:         #ea580c;
+  --cyan:           #0891b2;
+
+  /* Text */
+  --text-primary:   #efefff;
+  --text-secondary: #8888a8;
+  --text-muted:     #52526a;
+  --text-faint:     #323248;
+
+  /* Typography */
+  --font-display: 'Syne', sans-serif;
+  --font-body:    'DM Sans', sans-serif;
+
+  /* Spacing scale */
+  --sp-1:   4px;
+  --sp-2:   8px;
+  --sp-3:   12px;
+  --sp-4:   16px;
+  --sp-5:   20px;
+  --sp-6:   24px;
+  --sp-8:   32px;
+  --sp-10:  40px;
+  --sp-12:  48px;
+
+  /* Border radii */
+  --r-sm:   8px;
+  --r-md:   12px;
+  --r-lg:   16px;
+  --r-xl:   20px;
+  --r-2xl:  28px;
+  --r-full: 9999px;
+
+  /* Shadows */
+  --shadow-card:    0 4px 24px rgba(0, 0, 0, 0.45);
+  --shadow-purple:  0 6px 28px rgba(109, 40, 217, 0.42);
+  --shadow-glow:    0 0 40px rgba(109, 40, 217, 0.18);
+
+  /* Transitions */
+  --ease-fast:   0.14s cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-base:   0.24s cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-slow:   0.42s cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Layout */
+  --app-max:           430px;
+  --bottom-nav-height: 72px;
+}
+
+/* ── RESET ─────────────────────────────────── */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: var(--font-body);
+  cursor: pointer;
+  border: none;
+  background: none;
+  outline: none;
+}
+
+input,
+select,
+textarea {
+  font-family: var(--font-body);
+  outline: none;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* ── SCROLLBAR ──────────────────────────────── */
+::-webkit-scrollbar            { width: 4px; }
+::-webkit-scrollbar-track      { background: transparent; }
+::-webkit-scrollbar-thumb      { background: var(--border-medium); border-radius: 2px; }
+
+/* ── ANIMATIONS ─────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 0 0 var(--purple-glow); }
+  50%       { box-shadow: 0 0 16px 5px var(--purple-glow); }
+}
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+
+.anim-fade-up {
+  animation: fadeUp 0.5s var(--ease-base) both;
+}
+.delay-1 { animation-delay: 0.06s; }
+.delay-2 { animation-delay: 0.12s; }
+.delay-3 { animation-delay: 0.18s; }
+.delay-4 { animation-delay: 0.24s; }
+.delay-5 { animation-delay: 0.30s; }
